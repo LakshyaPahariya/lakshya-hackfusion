@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hackfusion_app_client/hackfusion_app_client.dart';
 
-final client = Client('http://localhost:8080/');
+final client = Client('https://lakshya-hackfusion.api.serverpod.space/');
 
 void main() => runApp(const CalorieApp());
 
