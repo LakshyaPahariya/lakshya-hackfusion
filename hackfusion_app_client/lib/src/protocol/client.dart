@@ -13,6 +13,8 @@
 import 'dart:async' as _ida;
 import 'package:hackfusion_app_client/src/protocol/greetings/greeting.dart'
     as _ia9idkq1;
+import 'package:hackfusion_app_client/src/protocol/meals/meal_log.dart'
+    as _i3pi45b6;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -370,6 +372,46 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointMeal extends _isc.EndpointRef {
+  EndpointMeal(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'meal';
+
+  _ida.Future<_i3pi45b6.MealLog> addMeal(_i3pi45b6.MealLog meal) =>
+      caller.callServerEndpoint<_i3pi45b6.MealLog>(
+        'meal',
+        'addMeal',
+        {'meal': meal},
+      );
+
+  _ida.Future<List<_i3pi45b6.MealLog>> getTodayMeals() =>
+      caller.callServerEndpoint<List<_i3pi45b6.MealLog>>(
+        'meal',
+        'getTodayMeals',
+        {},
+      );
+
+  _ida.Future<void> deleteMeal(int id) => caller.callServerEndpoint<void>(
+    'meal',
+    'deleteMeal',
+    {'id': id},
+  );
+
+  _ida.Future<int> getGoal() => caller.callServerEndpoint<int>(
+    'meal',
+    'getGoal',
+    {},
+  );
+
+  _ida.Future<void> setGoal(int value) => caller.callServerEndpoint<void>(
+    'meal',
+    'setGoal',
+    {'value': value},
+  );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -414,6 +456,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointMeal meal = EndpointMeal(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -421,6 +465,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'greeting': greeting,
+    'meal': meal,
   };
 
   @override

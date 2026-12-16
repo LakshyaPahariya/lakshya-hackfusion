@@ -10,6 +10,8 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hackfusion_app_server/src/generated/meals/meal_log.dart'
+    as _i0xrlgxu;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -18,6 +20,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../meals/meal_endpoint.dart' as _ipe68l3c;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -48,6 +51,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'meal': _ipe68l3c.MealEndpoint()
+        ..initialize(
+          server,
+          'meal',
           null,
         ),
     };
@@ -367,6 +376,88 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['name'],
                   ),
+        ),
+      },
+    );
+    connectors['meal'] = _is.EndpointConnector(
+      name: 'meal',
+      endpoint: endpoints['meal']!,
+      methodConnectors: {
+        'addMeal': _is.MethodConnector(
+          name: 'addMeal',
+          params: {
+            'meal': _is.ParameterDescription(
+              name: 'meal',
+              type: _is.getType<_i0xrlgxu.MealLog>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['meal'] as _ipe68l3c.MealEndpoint).addMeal(
+                session,
+                params['meal'],
+              ),
+        ),
+        'getTodayMeals': _is.MethodConnector(
+          name: 'getTodayMeals',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['meal'] as _ipe68l3c.MealEndpoint)
+                  .getTodayMeals(session),
+        ),
+        'deleteMeal': _is.MethodConnector(
+          name: 'deleteMeal',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['meal'] as _ipe68l3c.MealEndpoint).deleteMeal(
+                    session,
+                    params['id'],
+                  ),
+        ),
+        'getGoal': _is.MethodConnector(
+          name: 'getGoal',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['meal'] as _ipe68l3c.MealEndpoint).getGoal(
+                session,
+              ),
+        ),
+        'setGoal': _is.MethodConnector(
+          name: 'setGoal',
+          params: {
+            'value': _is.ParameterDescription(
+              name: 'value',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['meal'] as _ipe68l3c.MealEndpoint).setGoal(
+                session,
+                params['value'],
+              ),
         ),
       },
     );

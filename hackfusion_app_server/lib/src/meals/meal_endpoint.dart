@@ -13,8 +13,7 @@ class MealEndpoint extends Endpoint {
     return await MealLog.db.find(
       session,
       where: (t) => t.createdAt >= start,
-      orderBy: (t) => t.createdAt,
-      orderDescending: true,
+      orderBy: (t) => t.createdAt.desc(),
     );
   }
 

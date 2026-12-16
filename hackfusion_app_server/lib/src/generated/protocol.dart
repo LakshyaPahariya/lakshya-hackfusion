@@ -11,6 +11,8 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hackfusion_app_server/src/generated/meals/meal_log.dart'
+    as _i0xrlgxu;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
@@ -18,7 +20,11 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'meals/calorie_goal.dart' as _i9t83q9l;
+import 'meals/meal_log.dart' as _iim3n60f;
 export 'greetings/greeting.dart';
+export 'meals/calorie_goal.dart';
+export 'meals/meal_log.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -34,14 +40,23 @@ class Protocol extends _is.DatabaseSerializationManager
         this,
         types: const [
           _is.getType<_izw8z7ou.Greeting>,
+          _is.getType<_i9t83q9l.CalorieGoal>,
+          _is.getType<_iim3n60f.MealLog>,
           _is.getType<_izw8z7ou.Greeting?>,
+          _is.getType<_i9t83q9l.CalorieGoal?>,
+          _is.getType<_iim3n60f.MealLog?>,
+          _is.getType<List<_i0xrlgxu.MealLog>>,
         ],
         modules: const [
           _iais.Protocol.new,
           _iacs.Protocol.new,
           _isp.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Greeting',
+          'CalorieGoal',
+          'MealLog',
+        ],
       );
 
   static List<_isp.TableDefinition> get targetTableDefinitions => [
@@ -51,7 +66,74 @@ class Protocol extends _is.DatabaseSerializationManager
     ..._isp.Protocol.targetTableDefinitions,
   ];
 
-  static List<_isp.TableDefinition> get _ownTableDefinitions => [];
+  static List<_isp.TableDefinition> get _ownTableDefinitions => [
+    _isp.TableDefinition(
+      name: 'calorie_goal',
+      dartName: 'CalorieGoal',
+      schema: 'public',
+      module: 'hackfusion_app',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'dailyGoal',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'meal_log',
+      dartName: 'MealLog',
+      schema: 'public',
+      module: 'hackfusion_app',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'name',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'calories',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'mealType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [],
+      managed: true,
+    ),
+  ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
       _is.ProtocolDeserialization.readClassName(data);
@@ -80,8 +162,26 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i9t83q9l.CalorieGoal) {
+      return _i9t83q9l.CalorieGoal.fromJson(data) as T;
+    }
+    if (t == _iim3n60f.MealLog) {
+      return _iim3n60f.MealLog.fromJson(data) as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i9t83q9l.CalorieGoal?>()) {
+      return (data != null ? _i9t83q9l.CalorieGoal.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iim3n60f.MealLog?>()) {
+      return (data != null ? _iim3n60f.MealLog.fromJson(data) : null) as T;
+    }
+    if (t == List<_i0xrlgxu.MealLog>) {
+      return (data as List)
+              .map((e) => deserialize<_i0xrlgxu.MealLog>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -99,6 +199,8 @@ class Protocol extends _is.DatabaseSerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _i9t83q9l.CalorieGoal => 'CalorieGoal',
+      _iim3n60f.MealLog => 'MealLog',
       _ => null,
     };
   }
@@ -118,6 +220,10 @@ class Protocol extends _is.DatabaseSerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i9t83q9l.CalorieGoal():
+        return 'CalorieGoal';
+      case _iim3n60f.MealLog():
+        return 'MealLog';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -146,6 +252,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'CalorieGoal') {
+      return deserialize<_i9t83q9l.CalorieGoal>(data['data']);
+    }
+    if (dataClassName == 'MealLog') {
+      return deserialize<_iim3n60f.MealLog>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iais.Protocol().deserializeByClassName({
@@ -192,6 +304,12 @@ class Protocol extends _is.DatabaseSerializationManager
       if (table != null) {
         return table;
       }
+    }
+    switch (t) {
+      case _i9t83q9l.CalorieGoal:
+        return _i9t83q9l.CalorieGoal.t;
+      case _iim3n60f.MealLog:
+        return _iim3n60f.MealLog.t;
     }
     return null;
   }

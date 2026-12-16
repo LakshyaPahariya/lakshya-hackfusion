@@ -11,13 +11,19 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hackfusion_app_client/src/protocol/meals/meal_log.dart'
+    as _i3pi45b6;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'meals/calorie_goal.dart' as _i9t83q9l;
+import 'meals/meal_log.dart' as _iim3n60f;
 export 'greetings/greeting.dart';
+export 'meals/calorie_goal.dart';
+export 'meals/meal_log.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -34,13 +40,22 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_i9t83q9l.CalorieGoal>,
+          _isc.getType<_iim3n60f.MealLog>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_i9t83q9l.CalorieGoal?>,
+          _isc.getType<_iim3n60f.MealLog?>,
+          _isc.getType<List<_i3pi45b6.MealLog>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Greeting',
+          'CalorieGoal',
+          'MealLog',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -70,8 +85,26 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i9t83q9l.CalorieGoal) {
+      return _i9t83q9l.CalorieGoal.fromJson(data) as T;
+    }
+    if (t == _iim3n60f.MealLog) {
+      return _iim3n60f.MealLog.fromJson(data) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i9t83q9l.CalorieGoal?>()) {
+      return (data != null ? _i9t83q9l.CalorieGoal.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iim3n60f.MealLog?>()) {
+      return (data != null ? _iim3n60f.MealLog.fromJson(data) : null) as T;
+    }
+    if (t == List<_i3pi45b6.MealLog>) {
+      return (data as List)
+              .map((e) => deserialize<_i3pi45b6.MealLog>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -89,6 +122,8 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _i9t83q9l.CalorieGoal => 'CalorieGoal',
+      _iim3n60f.MealLog => 'MealLog',
       _ => null,
     };
   }
@@ -108,6 +143,10 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i9t83q9l.CalorieGoal():
+        return 'CalorieGoal';
+      case _iim3n60f.MealLog():
+        return 'MealLog';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -132,6 +171,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'CalorieGoal') {
+      return deserialize<_i9t83q9l.CalorieGoal>(data['data']);
+    }
+    if (dataClassName == 'MealLog') {
+      return deserialize<_iim3n60f.MealLog>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({
