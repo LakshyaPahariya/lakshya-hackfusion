@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: hackfusion_app
+      POSTGRES_PASSWORD: "1IO1Di6Ta1X2qfcm-4kANXSfr0cte5qq"
+    volumes:
+      - hackfusion_app_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: hackfusion_app_test
+      POSTGRES_PASSWORD: "_5_MMQDYQNMqcZYlUv5t_aYM7TzO1OgF"
+    volumes:
+      - hackfusion_app_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  hackfusion_app_data:
+  hackfusion_app_test_data:
