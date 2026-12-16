@@ -1,0 +1,7 @@
+class: MealLog
+table: meal_log
+fields:
+  name: String
+  calories: int
+  mealType: String
+  createdAt: DateTime

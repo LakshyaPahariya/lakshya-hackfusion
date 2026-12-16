@@ -1,0 +1,4 @@
+class: CalorieGoal
+table: calorie_goal
+fields:
+  dailyGoal: int
